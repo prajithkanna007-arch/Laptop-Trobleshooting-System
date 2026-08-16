@@ -1,0 +1,6 @@
+{
+  "name": "LaptopCare",
+  "description": "Intelligent Laptop Troubleshooting Assistant - A Knowledge-Based Expert System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

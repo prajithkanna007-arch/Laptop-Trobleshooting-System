@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Troubleshooting System</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-container" id="app">
+
+    <!-- Simple Topic Header -->
+    <header class="app-title-header" id="main-header">
+      <h1 class="main-topic-title" id="brand-title">Laptop Troubleshooting System</h1>
+    </header>
+
+    <!-- VIEW 1: Home Dashboard -->
+    <main class="view active" id="view-home">
+      
+      <div class="page-title-section">
+        <h2 class="section-title" id="hero-title">Select a Laptop Problem to Diagnose</h2>
+      </div>
+
+      <!-- Problem Cards Grid (Dynamically populated from rules.json) -->
+      <section class="problem-grid" id="problem-grid" aria-label="Troubleshooting Topics">
+        <!-- Dynamically rendered by app.js from rules.json -->
+      </section>
+
+    </main>
+
+    <!-- VIEW 2: Interactive Diagnosis Question Flow -->
+    <section class="view" id="view-diagnosis">
+      <div class="diagnosis-container">
+        
+        <button class="nav-back-button" id="btn-back-to-home" type="button">
+          ← Back to Problem List
+        </button>
+
+        <div class="diagnosis-header-card" id="diagnosis-header">
+          <div class="diagnosing-meta">
+            <span class="diagnosing-badge" id="diagnosing-badge">Active Diagnosis</span>
+            <span id="question-step-indicator">Question 1 of 5</span>
+          </div>
+          <h2 class="diagnosing-problem-title" id="active-problem-name">
+            <span id="active-problem-icon">🖐️</span>
+            <span id="active-problem-title-text">Fingerprint Sensor</span>
+          </h2>
+
+          <!-- Progress Bar -->
+          <div class="progress-section" id="progress-section">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+              <div class="progress-bar-fill" id="progress-bar-fill" style="width: 20%;"></div>
+            </div>
+            <div class="progress-labels">
+              <span id="progress-percent-indicator">20% Completed</span>
+              <span style="font-size: 0.8rem; color: #64748b;">Answer YES or NO to proceed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <article class="question-card" id="question-card">
+          <div class="question-number-tag">Current Question</div>
+          <h3 class="question-text" id="question-text">Loading diagnostic question...</h3>
+
+          <div class="answer-actions" id="answer-actions">
+            <button class="btn-answer btn-yes" id="btn-answer-yes" type="button">
+              <span>✓</span> YES
+            </button>
+            <button class="btn-answer btn-no" id="btn-answer-no" type="button">
+              <span>✕</span> NO
+            </button>
+          </div>
+
+          <div class="question-nav-footer">
+            <button class="btn-secondary" id="btn-prev-question" type="button" disabled>
+              ← Previous Question
+            </button>
+            <button class="btn-secondary" id="btn-restart-diagnosis" type="button">
+              ↺ Restart Diagnosis
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- VIEW 3: Result -->
+    <section class="view" id="view-result">
+      <div class="result-container">
+        
+        <div class="result-card-main" id="result-card-main">
+          
+          <div class="result-badge-row">
+            <div class="result-status-pill warning" id="result-status-pill">
+              <span>⚠️</span> <span id="result-status-pill-text">Diagnosis Complete</span>
+            </div>
+            <span class="result-timestamp" id="result-timestamp">Inference Complete</span>
+          </div>
+
+          <h2 class="result-title" id="result-title">Possible Fingerprint Driver Issue</h2>
+          <p class="result-summary-text" id="result-summary-text">
+            The fingerprint device is detected, but Windows reports a warning. Driver reinstall is recommended.
+          </p>
+
+          <!-- Recommended Actions List -->
+          <section class="recommendations-section" id="recommendations-section">
+            <h3 class="recommendations-header">
+              <span>📋</span> Recommended Action Steps:
+            </h3>
+            <ol class="recommendations-list" id="recommendations-list">
+              <!-- Dynamically populated from rules.json -->
+            </ol>
+          </section>
+
+        </div>
+
+        <!-- Result Action Buttons -->
+        <div class="result-actions-bar" id="result-actions-bar">
+          <button class="btn-primary" id="btn-troubleshoot-another" type="button">
+            <span>↺</span> Troubleshoot Another Issue
+          </button>
+          <button class="btn-secondary" id="btn-retake-diagnosis" type="button">
+            <span>🔄</span> Retake This Test
+          </button>
+          <button class="btn-secondary" id="btn-copy-summary" type="button">
+            <span>📋</span> Copy Summary
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 4: Error State -->
+    <section class="view" id="view-error">
+      <div class="error-card" id="error-card">
+        <div class="error-icon">⚠️</div>
+        <h2 class="error-title" id="error-title">Unable to Load Knowledge Base</h2>
+        <p class="error-message" id="error-message">
+          Could not fetch the knowledge base file (<code>rules.json</code>). Please ensure the file exists in the <code>knowledge/</code> folder.
+        </p>
+        <button class="btn-primary" id="btn-retry-load" type="button">
+          Retry Loading Knowledge Base
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Application Logic & Generic Forward Chaining Inference Engine -->
+  <script src="./app.js"></script>
+</body>
+</html>

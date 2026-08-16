@@ -1,0 +1,411 @@
+{
+  "system": {
+    "name": "LaptopCare Knowledge Base",
+    "version": "1.0.0",
+    "description": "Rule-based expert system knowledge base for laptop hardware and software troubleshooting"
+  },
+  "problems": [
+    {
+      "id": "fingerprint",
+      "name": "Fingerprint Sensor",
+      "icon": "🖐️",
+      "description": "Fingerprint sensor is not working, unrecognized, or missing from Windows Hello.",
+      "questionIds": ["FP-Q01", "FP-Q02", "FP-Q03", "FP-Q04", "FP-Q05"]
+    },
+    {
+      "id": "touchpad",
+      "name": "Touchpad",
+      "icon": "🖱️",
+      "description": "Touchpad is unresponsive, gestures are broken, or the cursor is not moving.",
+      "questionIds": ["TP-Q01", "TP-Q02", "TP-Q03", "TP-Q04", "TP-Q05"]
+    }
+  ],
+  "factLabels": {
+    "fingerprint_worked_previously": "Fingerprint sensor worked normally in the past",
+    "fingerprint_never_worked": "Fingerprint sensor has never worked or laptop was recently acquired",
+    "recent_windows_update": "A recent Windows update or system restart occurred",
+    "no_recent_update": "No recent Windows updates or system changes took place",
+    "fingerprint_device_detected": "Biometric fingerprint device is detected in Device Manager",
+    "fingerprint_device_missing": "Biometric fingerprint device is missing from Device Manager",
+    "fingerprint_warning": "Fingerprint device displays a warning/error icon in Device Manager",
+    "fingerprint_no_warning": "Fingerprint device shows normal status without warnings",
+    "windows_hello_configured": "Windows Hello Fingerprint enrollment is already configured",
+    "windows_hello_not_configured": "Windows Hello Fingerprint is not set up or needs PIN reconfiguration",
+    "touchpad_completely_unresponsive": "Touchpad is completely unresponsive to all touches and taps",
+    "touchpad_partially_responsive": "Touchpad is partially working or erratic (gestures or clicks failing)",
+    "touchpad_shortcut_triggered": "Keyboard shortcut (Fn key or hotkey) might have toggled the touchpad off",
+    "touchpad_shortcut_not_triggered": "Touchpad toggle shortcut was verified as not activated",
+    "touchpad_settings_enabled": "Touchpad toggle is turned ON in Windows Settings",
+    "touchpad_settings_disabled": "Touchpad toggle is turned OFF in Windows Settings",
+    "touchpad_device_detected": "Touchpad / I2C pointing device is visible in Device Manager",
+    "touchpad_device_missing": "Touchpad device is missing or unlisted in Device Manager",
+    "external_mouse_works": "External USB or Bluetooth mouse functions normally",
+    "external_mouse_fails": "External mouse also fails to move the cursor or respond"
+  },
+  "questions": [
+    {
+      "id": "FP-Q01",
+      "problem": "fingerprint",
+      "text": "Did the fingerprint sensor work properly on this laptop in the past?",
+      "tip": "Helps distinguish between a newly set up system vs. an unexpected failure on existing hardware.",
+      "yesFact": "fingerprint_worked_previously",
+      "noFact": "fingerprint_never_worked"
+    },
+    {
+      "id": "FP-Q02",
+      "problem": "fingerprint",
+      "text": "Did the fingerprint sensor stop working after a recent Windows update or patch?",
+      "tip": "Windows cumulative and driver updates frequently replace OEM biometric drivers with generic ones.",
+      "yesFact": "recent_windows_update",
+      "noFact": "no_recent_update"
+    },
+    {
+      "id": "FP-Q03",
+      "problem": "fingerprint",
+      "text": "Is the biometric or fingerprint sensor visible in Device Manager under 'Biometric devices'?",
+      "tip": "Press Win + X and click 'Device Manager', then check if 'Biometric devices' is listed.",
+      "yesFact": "fingerprint_device_detected",
+      "noFact": "fingerprint_device_missing"
+    },
+    {
+      "id": "FP-Q04",
+      "problem": "fingerprint",
+      "text": "Does the fingerprint device show a yellow warning triangle or error code in Device Manager?",
+      "tip": "A yellow exclamation icon indicates driver errors (such as Code 10, Code 43, or Code 31).",
+      "yesFact": "fingerprint_warning",
+      "noFact": "fingerprint_no_warning"
+    },
+    {
+      "id": "FP-Q05",
+      "problem": "fingerprint",
+      "text": "Is Windows Hello Fingerprint registered in Settings (Accounts > Sign-in options)?",
+      "tip": "Check if Windows Hello says 'This option is currently unavailable' or offers 'Set up'.",
+      "yesFact": "windows_hello_configured",
+      "noFact": "windows_hello_not_configured"
+    },
+    {
+      "id": "TP-Q01",
+      "problem": "touchpad",
+      "text": "Is the touchpad completely unresponsive to any finger movements, taps, or clicks?",
+      "tip": "Check if the cursor fails to move at all, or if it moves erratically / lacks multi-touch gestures.",
+      "yesFact": "touchpad_completely_unresponsive",
+      "noFact": "touchpad_partially_responsive"
+    },
+    {
+      "id": "TP-Q02",
+      "problem": "touchpad",
+      "text": "Could the touchpad have been disabled using a keyboard shortcut (such as Fn + F6/F7/F9 or double-tapping top-left corner)?",
+      "tip": "Many laptops (Asus, Dell, HP, Lenovo, Acer) have a dedicated physical or Fn toggle key with a touchpad icon.",
+      "yesFact": "touchpad_shortcut_triggered",
+      "noFact": "touchpad_shortcut_not_triggered"
+    },
+    {
+      "id": "TP-Q03",
+      "problem": "touchpad",
+      "text": "Is the Touchpad switch turned ON in Windows Settings (Settings > Bluetooth & devices > Touchpad)?",
+      "tip": "Windows allows disabling the touchpad automatically or toggling it off when a mouse is connected.",
+      "yesFact": "touchpad_settings_enabled",
+      "noFact": "touchpad_settings_disabled"
+    },
+    {
+      "id": "TP-Q04",
+      "problem": "touchpad",
+      "text": "Is the touchpad or I2C HID device listed in Device Manager under 'Mice and other pointing devices' or 'Human Interface Devices'?",
+      "tip": "Press Win + X > Device Manager and inspect the pointing devices and I2C HID controller sections.",
+      "yesFact": "touchpad_device_detected",
+      "noFact": "touchpad_device_missing"
+    },
+    {
+      "id": "TP-Q05",
+      "problem": "touchpad",
+      "text": "Does an external USB or Bluetooth mouse move the cursor and work normally?",
+      "tip": "Helps determine if the entire Windows input subsystem is frozen or if the issue is specific to the touchpad.",
+      "yesFact": "external_mouse_works",
+      "noFact": "external_mouse_fails"
+    }
+  ],
+  "rules": [
+    {
+      "id": "FP-R01",
+      "problem": "fingerprint",
+      "title": "Post-Update Biometric Driver Conflict",
+      "conditions": [
+        "recent_windows_update",
+        "fingerprint_device_detected",
+        "fingerprint_warning"
+      ],
+      "conclusion": "fingerprint_driver_issue"
+    },
+    {
+      "id": "FP-R02",
+      "problem": "fingerprint",
+      "title": "Corrupted Fingerprint Driver or Firmware Glitch",
+      "conditions": [
+        "no_recent_update",
+        "fingerprint_device_detected",
+        "fingerprint_warning"
+      ],
+      "conclusion": "fingerprint_corrupted_driver"
+    },
+    {
+      "id": "FP-R03",
+      "problem": "fingerprint",
+      "title": "Biometric Hardware Disabled in BIOS or Hardware Connection Loss",
+      "conditions": [
+        "fingerprint_device_missing",
+        "fingerprint_worked_previously"
+      ],
+      "conclusion": "fingerprint_hardware_or_bios_disabled"
+    },
+    {
+      "id": "FP-R04",
+      "problem": "fingerprint",
+      "title": "Unsupported Biometric Reader or Missing OEM Chipset Driver",
+      "conditions": [
+        "fingerprint_device_missing",
+        "fingerprint_never_worked"
+      ],
+      "conclusion": "fingerprint_hardware_not_present_or_unsupported"
+    },
+    {
+      "id": "FP-R05",
+      "problem": "fingerprint",
+      "title": "Windows Hello PIN or Biometric Credential Desynchronization",
+      "conditions": [
+        "fingerprint_device_detected",
+        "fingerprint_no_warning",
+        "windows_hello_not_configured"
+      ],
+      "conclusion": "fingerprint_windows_hello_config_issue"
+    },
+    {
+      "id": "FP-R06",
+      "problem": "fingerprint",
+      "title": "Biometric Service Hang or Sensor Surface Obstruction",
+      "conditions": [
+        "fingerprint_device_detected",
+        "fingerprint_no_warning",
+        "windows_hello_configured"
+      ],
+      "conclusion": "fingerprint_sensor_surface_or_service_hang"
+    },
+    {
+      "id": "TP-R01",
+      "problem": "touchpad",
+      "title": "Touchpad Hardware / Function Key Lockout",
+      "conditions": [
+        "touchpad_shortcut_triggered"
+      ],
+      "conclusion": "touchpad_shortcut_disabled"
+    },
+    {
+      "id": "TP-R02",
+      "problem": "touchpad",
+      "title": "Touchpad Disabled via Windows System Settings",
+      "conditions": [
+        "touchpad_settings_disabled",
+        "external_mouse_works"
+      ],
+      "conclusion": "touchpad_settings_disabled_issue"
+    },
+    {
+      "id": "TP-R03",
+      "problem": "touchpad",
+      "title": "Touchpad Device Not Recognized / I2C Bus Fault",
+      "conditions": [
+        "touchpad_device_missing",
+        "external_mouse_works"
+      ],
+      "conclusion": "touchpad_driver_missing_or_hardware"
+    },
+    {
+      "id": "TP-R04",
+      "problem": "touchpad",
+      "title": "Corrupted Touchpad Driver or Precision Service Failure",
+      "conditions": [
+        "touchpad_device_detected",
+        "touchpad_settings_enabled",
+        "external_mouse_works",
+        "touchpad_completely_unresponsive"
+      ],
+      "conclusion": "touchpad_driver_or_service_fault"
+    },
+    {
+      "id": "TP-R05",
+      "problem": "touchpad",
+      "title": "Precision Touchpad Gesture or Sensitivity Misconfiguration",
+      "conditions": [
+        "touchpad_device_detected",
+        "touchpad_partially_responsive"
+      ],
+      "conclusion": "touchpad_gesture_or_precision_config"
+    },
+    {
+      "id": "TP-R06",
+      "problem": "touchpad",
+      "title": "System-Wide Input Lockup or OS Kernel Stall",
+      "conditions": [
+        "touchpad_completely_unresponsive",
+        "external_mouse_fails"
+      ],
+      "conclusion": "system_input_freeze"
+    }
+  ],
+  "conclusions": {
+    "fingerprint_driver_issue": {
+      "title": "Possible Fingerprint Driver Compatibility Issue",
+      "statusType": "warning",
+      "explanation": "The biometric hardware is detected by Windows, but reports a driver warning error following a recent Windows update. Windows Update may have replaced the manufacturer's proprietary biometric driver with a generic one.",
+      "recommendations": [
+        "Open Device Manager by pressing Win + X and clicking 'Device Manager'.",
+        "Expand the 'Biometric devices' section and find your fingerprint reader (e.g., Synaptics, Goodix, or ELAN).",
+        "Right-click the device and select 'Properties' > 'Driver' tab > click 'Roll Back Driver' if available.",
+        "If Roll Back is grayed out, visit your laptop manufacturer's official support website (Lenovo, Dell, HP, etc.) and download the official Biometric Driver for your exact model.",
+        "Restart your laptop after installing the manufacturer's driver."
+      ],
+      "cautionNote": "Note: Only download drivers from the laptop manufacturer's official support portal. Avoid third-party driver updater utilities."
+    },
+    "fingerprint_corrupted_driver": {
+      "title": "Possible Biometric Driver Corruption or Power Management Glitch",
+      "statusType": "warning",
+      "explanation": "The biometric reader is detected by the motherboard but shows an error status in Device Manager without a recent Windows update. This often happens due to corrupted driver cache files or Windows Power Management putting the USB/I2C biometric device into an unrecoverable sleep state.",
+      "recommendations": [
+        "Open Device Manager (Win + X > Device Manager) and expand 'Biometric devices'.",
+        "Right-click the fingerprint sensor and click 'Uninstall device'. Do NOT check 'Delete driver software' initially.",
+        "Click 'Action' in the top menu of Device Manager and select 'Scan for hardware changes'.",
+        "Open Properties on the biometric device, switch to 'Power Management' tab (if present), and uncheck 'Allow the computer to turn off this device to save power'.",
+        "Restart the computer and test fingerprint sign-in."
+      ],
+      "cautionNote": "Note: Restarting the system after reinstalling reinitializes the Windows Biometric Service (WbioSrvc)."
+    },
+    "fingerprint_hardware_or_bios_disabled": {
+      "title": "Possible BIOS Setting Lockout or Internal Connection Fault",
+      "statusType": "alert",
+      "explanation": "The fingerprint sensor previously worked, but is currently absent from Windows Device Manager. This suggests the biometric controller might be toggled OFF in the system BIOS/UEFI firmware, or an internal ribbon cable may require professional inspection.",
+      "recommendations": [
+        "Restart your laptop and press the BIOS key (typically F2, F10, F12, or Del during boot).",
+        "Navigate to Security / I/O Port Access / Biometric Security and verify that the Fingerprint Reader is ENABLED.",
+        "Perform a full cold power cycle: shut down the laptop, unplug the charger, hold the power button for 30 seconds, and turn it back on.",
+        "In Device Manager, click 'View' > 'Show hidden devices' to see if the reader appears as disconnected.",
+        "If still missing after BIOS verification, have the device inspected by an authorized service technician."
+      ],
+      "cautionNote": "Caution: Do not open or disassemble your laptop chassis unless you are an authorized hardware technician with proper ESD protection."
+    },
+    "fingerprint_hardware_not_present_or_unsupported": {
+      "title": "Missing OEM Chipset / Biometric Driver or Unsupported Hardware",
+      "statusType": "info",
+      "explanation": "Windows does not detect a fingerprint device and no prior working record was confirmed. Your laptop model may either lack a physical biometric sensor on its power button/palm rest, or is missing the foundational Intel Serial IO / AMD I2C chipset drivers required to communicate with the reader.",
+      "recommendations": [
+        "Verify your exact laptop model specification to confirm whether a fingerprint sensor is included in your configuration.",
+        "Visit your manufacturer's support page and install the latest 'Intel Serial IO Driver' or 'AMD Chipset Drivers'.",
+        "Install the official OEM Biometric driver package provided for your laptop model.",
+        "Ensure Windows 10/11 is updated with all essential cumulative service packs."
+      ],
+      "cautionNote": "Note: Some laptop models share the same chassis styling as fingerprint-equipped models, but have a blank plastic filler."
+    },
+    "fingerprint_windows_hello_config_issue": {
+      "title": "Windows Hello Biometric Credential Desynchronization",
+      "statusType": "info",
+      "explanation": "The fingerprint hardware is detected and working without driver errors, but Windows Hello has not enrolled fingerprints or the biometric database template requires resetting.",
+      "recommendations": [
+        "Open Windows Settings (Win + I) > Accounts > Sign-in options.",
+        "Under 'PIN (Windows Hello)', verify that a security PIN is set up (PIN is mandatory for biometric sign-in).",
+        "Click on 'Fingerprint recognition (Windows Hello)' and select 'Set up' or 'Remove' then 'Set up' again.",
+        "Follow the on-screen wizard to scan multiple angles of your fingertip.",
+        "Add a second backup finger (e.g. index and thumb) for greater reliability."
+      ],
+      "cautionNote": "Note: If Settings reports 'This option is currently unavailable', ensure your laptop is not connected to a domain or school policy that blocks biometric authentication."
+    },
+    "fingerprint_sensor_surface_or_service_hang": {
+      "title": "Possible Sensor Surface Contamination or Windows Biometric Service Hang",
+      "statusType": "success",
+      "explanation": "The biometric hardware, driver, and Windows Hello configuration are all intact. When a functional reader fails to recognize input, it is usually caused by surface moisture/dirt or a stalled Windows Biometric background service.",
+      "recommendations": [
+        "Gently clean the fingerprint sensor surface using a clean, dry microfiber cloth.",
+        "Ensure your finger is completely dry and free from lotion, oil, or cuts.",
+        "Press Win + R, type 'services.msc' and hit Enter.",
+        "Scroll down to 'Windows Biometric Service', right-click it, and select 'Restart'.",
+        "Test fingerprint recognition on the Windows Lock screen (Win + L)."
+      ],
+      "cautionNote": "Caution: Never use abrasive cleaning liquids, rubbing alcohol, or sharp objects directly on the fingerprint glass/sensor surface."
+    },
+    "touchpad_shortcut_disabled": {
+      "title": "Touchpad Disabled via Keyboard Hotkey or Double-Tap Zone",
+      "statusType": "success",
+      "explanation": "The touchpad hardware is healthy, but has most likely been toggled OFF using a hardware function key combination or a corner touch gesture.",
+      "recommendations": [
+        "Locate the function key on your keyboard with a touchpad/crossed-touchpad icon (commonly F6, F7, F9, or F10).",
+        "Press Fn + that function key (or just the function key if Fn-lock is enabled) to toggle the touchpad back ON.",
+        "On HP laptops, check if a tiny LED is glowing at the top-left corner of the touchpad; double-tap that top-left corner firmly to re-enable it.",
+        "On Lenovo laptops, press Fn + F6 or F6.",
+        "On Asus laptops, press Fn + F9 or F9."
+      ],
+      "cautionNote": "Note: Test the touchpad immediately after each key press."
+    },
+    "touchpad_settings_disabled_issue": {
+      "title": "Touchpad Disabled in Windows Operating System Settings",
+      "statusType": "info",
+      "explanation": "Windows settings have toggled the touchpad off, or Windows is configured to automatically disable the touchpad whenever an external mouse is detected.",
+      "recommendations": [
+        "Open Windows Settings (Win + I) using your keyboard or external mouse.",
+        "Navigate to 'Bluetooth & devices' > 'Touchpad'.",
+        "Toggle the 'Touchpad' switch to 'ON'.",
+        "Expand the Touchpad settings section and ensure 'Leave touchpad on when a mouse is connected' is CHECKED.",
+        "Adjust touchpad sensitivity to 'Medium sensitivity' or 'High sensitivity'."
+      ],
+      "cautionNote": "Note: Unchecking 'Leave touchpad on when a mouse is connected' will automatically restore touchpad function when disconnecting USB mice."
+    },
+    "touchpad_driver_missing_or_hardware": {
+      "title": "Possible Touchpad Bus Disconnection or Missing I2C Driver",
+      "statusType": "alert",
+      "explanation": "The touchpad device is not appearing in Device Manager. The system motherboard is currently unable to communicate with the pointing device over the internal I2C bus.",
+      "recommendations": [
+        "Open Device Manager (Win + X > Device Manager).",
+        "Expand 'Human Interface Devices' (HID) and 'System devices' to see if 'Intel Serial IO I2C Host Controller' or 'AMD I2C Controller' has an error.",
+        "Visit your laptop manufacturer's support site and download the latest Chipset / Serial IO drivers and Synaptics/ELAN/Precision Touchpad driver.",
+        "Shut down the laptop, unplug all cables, hold the power button down for 30 seconds to clear residual motherboard capacitance, and reboot.",
+        "Check BIOS/UEFI (F2/F12 upon boot) to ensure Touchpad is set to 'Advanced' or 'Enabled'."
+      ],
+      "cautionNote": "Caution: If the touchpad is physically bulging or difficult to click, immediately discontinue battery usage and seek professional repair as this can indicate a swollen battery under the trackpad."
+    },
+    "touchpad_driver_or_service_fault": {
+      "title": "Possible Touchpad Driver Fault or Precision Service Crash",
+      "statusType": "warning",
+      "explanation": "The touchpad is recognized in Device Manager and enabled in settings, but input fails to register while external mice work. This indicates a frozen touchpad driver stack or corrupted precision pointer driver.",
+      "recommendations": [
+        "Open Device Manager (Win + X > Device Manager).",
+        "Expand 'Mice and other pointing devices' and 'Human Interface Devices'.",
+        "Right-click your Touchpad device (e.g. 'HID-compliant touch pad' or 'Synaptics Pointing Device') and select 'Uninstall device'.",
+        "Do NOT check delete driver. Restart your laptop so Windows automatically reinstalls the clean driver stack on boot.",
+        "If the problem persists, visit your laptop brand's driver download page and install the OEM Precision Touchpad software."
+      ],
+      "cautionNote": "Note: You can use your external mouse or keyboard Tab/Arrow keys to navigate while reinstalling the driver."
+    },
+    "touchpad_gesture_or_precision_config": {
+      "title": "Precision Touchpad Multi-Touch Gesture Misconfiguration",
+      "statusType": "info",
+      "explanation": "The touchpad hardware and core pointer tracking are operational, but multi-touch gestures, scrolling, or sensitivity settings are misconfigured or experiencing software lag.",
+      "recommendations": [
+        "Go to Windows Settings (Win + I) > 'Bluetooth & devices' > 'Touchpad'.",
+        "Scroll to 'Scroll & zoom' and adjust scrolling direction and pinch-to-zoom toggles.",
+        "Click on 'Three-finger gestures' and 'Four-finger gestures' to customize or restore default gesture actions.",
+        "Click 'Reset' under 'Reset your touchpad' at the bottom of the Touchpad settings page to restore factory defaults.",
+        "Adjust 'Cursor speed' slider to your preferred responsiveness."
+      ],
+      "cautionNote": "Note: Resetting touchpad settings in Windows Settings restores standard Microsoft Precision gesture profiles."
+    },
+    "system_input_freeze": {
+      "title": "Possible Windows Operating System Lockup or Input Subsystem Freeze",
+      "statusType": "alert",
+      "explanation": "Both the built-in touchpad and external mouse fail to respond. This points to a system-wide OS hang, graphics driver crash, or frozen Windows desktop session rather than a specific touchpad fault.",
+      "recommendations": [
+        "Press Win + Ctrl + Shift + B on your keyboard to restart the graphics driver subsystem (screen will flicker briefly and beep).",
+        "Press Ctrl + Shift + Esc to see if Task Manager opens; if so, find 'Windows Explorer', right-click it, and click 'Restart'.",
+        "Check if keyboard NumLock or CapsLock light responds to confirm whether the CPU is actively processing interrupts.",
+        "If completely frozen, perform a safe hard reboot by pressing and holding the power button for 10-15 seconds until the laptop powers off, then turn it back on.",
+        "Check Windows Update and run 'sfc /scannow' in Command Prompt (Admin) after restarting to repair corrupted system files."
+      ],
+      "cautionNote": "Caution: Always save open work before initiating hard power reboots."
+    }
+  }
+}
